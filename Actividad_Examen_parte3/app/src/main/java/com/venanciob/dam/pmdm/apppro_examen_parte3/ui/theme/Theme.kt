@@ -1,92 +1,58 @@
 package com.venanciob.dam.pmdm.apppro_examen_parte3.ui.theme
 
-
-import android.app.Activity
-import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.dynamicDarkColorScheme
-import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.SideEffect
-import androidx.compose.ui.graphics.toArgb
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalView
-import androidx.core.view.WindowCompat
+import androidx.compose.ui.graphics.Color
 
 private val LightColorScheme = lightColorScheme(
     primary = AnjiBrown,
-    onPrimary = White,
-    primaryContainer = AnjiMint, // El menta funciona genial como fondo de contenedores
-    onPrimaryContainer = AnjiBrown,
-
+    onPrimary = AnjiWhite,
+    primaryContainer = AnjiMint,
+    onPrimaryContainer = AnjiTextDark,
     secondary = AnjiPink,
-    onSecondary = AnjiBrown,
-    secondaryContainer = AnjiPink.copy(alpha = 0.2f), // Un rosa más suave para fondos
-    onSecondaryContainer = AnjiBrown,
-
-    background = White,
-    onBackground = AnjiGrayDark,
-
-    surface = White,
-    onSurface = AnjiGrayDark,
-    surfaceVariant = AnjiGrayLight,
-    onSurfaceVariant = AnjiGrayDark,
-
-    outline = AnjiGrayMedium
+    onSecondary = AnjiTextDark,
+    secondaryContainer = Color(0xFFFFE4F0),
+    onSecondaryContainer = AnjiBrownDark,
+    tertiary = AnjiMint,
+    onTertiary = AnjiTextDark,
+    background = AnjiCream,
+    onBackground = AnjiTextDark,
+    surface = AnjiWhite,
+    onSurface = AnjiTextDark,
+    surfaceVariant = Color(0xFFF5ECE6),
+    onSurfaceVariant = AnjiGray
 )
 
 private val DarkColorScheme = darkColorScheme(
-    // Para el modo oscuro, invertimos un poco las prioridades para no deslumbrar
     primary = AnjiPink,
-    onPrimary = AnjiBrown,
+    onPrimary = AnjiBrownDark,
     primaryContainer = AnjiBrown,
-    onPrimaryContainer = AnjiPink,
-
+    onPrimaryContainer = AnjiCream,
     secondary = AnjiMint,
-    onSecondary = AnjiGrayDark,
-
-    background = AnjiGrayDark,
-    onBackground = AnjiGrayLight,
-
-    surface = AnjiGrayDark,
-    onSurface = AnjiGrayLight,
-    surfaceVariant = AnjiGrayMedium,
-    onSurfaceVariant = White,
-
-    outline = AnjiGrayMedium
+    onSecondary = AnjiTextDark,
+    secondaryContainer = AnjiMintDark,
+    onSecondaryContainer = AnjiMint,
+    background = AnjiSurfaceDark,
+    onBackground = AnjiCream,
+    surface = Color(0xFF29201C),
+    onSurface = AnjiCream,
+    surfaceVariant = Color(0xFF3A2D27),
+    onSurfaceVariant = Color(0xFFD6C8C0)
 )
 
 @Composable
-fun AnjiTheme(
+fun GelatoDiAnjiTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
-    // Para forzar SIEMPRE los colores de tu marca, apagamos el color dinámico por defecto
-    dynamicColor: Boolean = false,
     content: @Composable () -> Unit
 ) {
-    val colorScheme = when {
-        dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
-            val context = LocalContext.current
-            if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-        }
-        darkTheme -> DarkColorScheme
-        else -> LightColorScheme
-    }
-
-    val view = LocalView.current
-    if (!view.isInEditMode) {
-        SideEffect {
-            val window = (view.context as Activity).window
-            window.statusBarColor = colorScheme.primary.toArgb()
-            WindowCompat.getInsetsController(window, view).isAppearanceLightStatusBars = darkTheme
-        }
-    }
+    val colorScheme = if (darkTheme) DarkColorScheme else LightColorScheme
 
     MaterialTheme(
         colorScheme = colorScheme,
-        typography = Typography, // Asegúrate de tener tu Type.kt configurado
+        typography = Typography,
         content = content
     )
 }

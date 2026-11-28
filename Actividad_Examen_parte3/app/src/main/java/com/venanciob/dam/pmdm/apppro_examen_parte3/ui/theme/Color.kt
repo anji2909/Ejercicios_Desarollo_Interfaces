@@ -2,10 +2,15 @@ package com.venanciob.dam.pmdm.apppro_examen_parte3.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-val Purple80 = Color(0xFFD0BCFF)
-val PurpleGrey80 = Color(0xFFCCC2DC)
-val Pink80 = Color(0xFFEFB8C8)
+val AnjiBrown = Color(0xFF754423)
+val AnjiBrownDark = Color(0xFF4E2B14)
+val AnjiPink = Color(0xFFFF99C7)
+val AnjiPinkDark = Color(0xFFC96896)
+val AnjiMint = Color(0xFFB1EFE3)
+val AnjiMintDark = Color(0xFF235C53)
 
-val Purple40 = Color(0xFF6650a4)
-val PurpleGrey40 = Color(0xFF625b71)
-val Pink40 = Color(0xFF7D5260)
+val AnjiCream = Color(0xFFFFFBF7)
+val AnjiWhite = Color(0xFFFFFFFF)
+val AnjiSurfaceDark = Color(0xFF1E1714)
+val AnjiTextDark = Color(0xFF2B1D14)
+val AnjiGray = Color(0xFF7A6F68)
