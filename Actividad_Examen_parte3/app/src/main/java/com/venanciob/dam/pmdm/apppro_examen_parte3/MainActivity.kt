@@ -13,8 +13,28 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
+<<<<<<< HEAD
             GelatoDiAnjiTheme {
                 GelatoApp()
+=======
+            AnjiTheme() {
+                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+
+                    Box(
+                        modifier = Modifier
+                            .padding(innerPadding)
+                            .fillMaxSize()
+                    ) {
+
+                        pantallaPrincipal()
+
+
+
+                    }
+
+
+                }
+>>>>>>> 5110432 (estructura inicial del repositorio de Interfaces)
             }
         }
     }
