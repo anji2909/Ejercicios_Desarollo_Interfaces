@@ -20,7 +20,7 @@ public class Teclas05 extends JFrame {
         setLayout(new GridLayout(4, 1, 8, 8));
 
         // Fila 1: Instrucción
-        JLabel lblInstruccion = new JLabel("Escribe algo en el campo:", SwingConstants.CENTER);
+        JLabel lblInstruccion = new JLabel("Escribe algo en el campo:", SwingConstants.LEFT);
         lblInstruccion.setFont(new Font("SansSerif", Font.PLAIN, 14));
 
         // Fila 2: Campo de texto

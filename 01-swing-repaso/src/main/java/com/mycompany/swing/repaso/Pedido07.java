@@ -25,7 +25,7 @@ public class Pedido07 extends JFrame {
 
         // Panel superior/central para Tamaño y Extras + resumen en vivo
         JPanel panelOpciones = new JPanel(new GridLayout(3, 1, 8, 8));
-        panelOpciones.setBorder(BorderFactory.createEmptyBorder(10, 12, 0, 12));
+        panelOpciones.setBorder(BorderFactory.createEmptyBorder(10, 12, 10, 12));
 
         // 2. Panel con borde titulado: Tamaño (JRadioButton + ButtonGroup)
         JPanel panelTamano = new JPanel(new FlowLayout(FlowLayout.LEFT, 15, 5));

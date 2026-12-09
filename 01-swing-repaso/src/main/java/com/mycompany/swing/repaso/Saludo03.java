@@ -25,7 +25,8 @@ public class Saludo03 extends JFrame {
         // 3. Asociar etiqueta al campo y asignar mnemotécnico 'N' (Alt + N)
         lblNombre.setDisplayedMnemonic('N');
         lblNombre.setLabelFor(txtNombre);
-
+        
+      
         // Mnemotécnicos y tooltips opcionales para los botones
         btnMostrar.setMnemonic(KeyEvent.VK_M);
         btnLimpiar.setMnemonic(KeyEvent.VK_L);
